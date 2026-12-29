@@ -23,7 +23,7 @@ selected:
 - label: Women in Innovation Award
   href: https://iuk-business-connect.org.uk/projects/women-in-innovation/ina-hanninger/
   note: UKRI Innovate UK, 2025
-- label: What heart metabolism reveals about diabetes
+- label: What can machines learn from the heart’s energy?
   href: research/#cardiac
   note: NMR in Biomedicine
 - label: The AI bubble is in the wrong place

@@ -1,6 +1,6 @@
 ---
 order: 1
-title: What heart metabolism reveals about diabetes
+title: What can machines learn from the heart’s energy?
 kicker: First author
 meta: NMR in Biomedicine · 2026
 subtitle: 'MR Derived Cardiac Metabolism Changes in Patients With Obesity and Diabetes: Knowledge Discovery Via
