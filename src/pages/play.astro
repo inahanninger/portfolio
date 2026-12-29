@@ -1,0 +1,20 @@
+---
+import {path} from '../site';
+const destination = path('art/');
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="robots" content="noindex"/>
+    <meta name="description" content="Art, music and 3D prints by Ina Hanninger."/>
+    <title>Art · Ina Hanninger</title>
+    <link rel="canonical" href={new URL(destination,Astro.site)}/>
+    <script is:inline define:vars={{destination}}>
+      location.replace(destination + location.search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content={'0; url=' + destination}/></noscript>
+  </head>
+  <body><h1><a href={destination}>Art</a></h1></body>
+</html>

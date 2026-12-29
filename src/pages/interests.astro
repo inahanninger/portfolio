@@ -1,0 +1,57 @@
+---
+import Page from '../layouts/Page.astro';
+import Rows from '../components/Rows.astro';
+import Icon from '../components/Icon.astro';
+import {frontmatter as interests} from '../content/interests.md';
+import {path} from '../site';
+
+interface Book {title:string; author:string; image:string; href:string}
+---
+<Page page="Interests" description={interests.description}>
+  <section class="page-head interests">
+    <h1>{interests.title}</h1>
+    <div class="topics">
+      {interests.topics.map((row:string[]) =>
+        <ul class="topic-row" role="list">
+          {row.map(topic => <li>{topic}</li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+  <section class="books" id="books" aria-labelledby="book-title">
+    <div class="shelf-heading">
+      <h2 id="book-title">Books</h2>
+      <div class="views" role="group" aria-label="Book display" hidden>
+        <button type="button" aria-pressed="true" aria-controls="shelf" data-view="covers">Covers</button>
+        <button type="button" aria-pressed="false" aria-controls="shelf" data-view="list">List</button>
+      </div>
+    </div>
+    <ul id="shelf" class="shelf" data-view="covers">
+      {interests.books.map(({title,author,image,href}:Book) =>
+        <li>
+          <a href={href} title={title+' — '+author}>
+            <img src={path('books/'+image)} loading="lazy" alt="" width="310" height="480"/>
+            <span class="book-info">
+              <span>{title}</span><span class="author">{author}</span>
+              <Icon name="out"/>
+            </span>
+          </a>
+        </li>
+      )}
+    </ul>
+  </section>
+  <section class="more-interests">
+    <h2>Things I’ve made</h2>
+    <Rows items={interests.elsewhere}/>
+  </section>
+</Page>
+<script>
+  const views = document.querySelector<HTMLElement>('.views')!;
+  const shelf = document.querySelector<HTMLElement>('#shelf')!;
+  const buttons = views.querySelectorAll('button');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    shelf.dataset.view = button.dataset.view;
+    buttons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+  }));
+  views.hidden = false;
+</script>

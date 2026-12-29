@@ -1,0 +1,8 @@
+---
+import {art,path} from '../site';
+interface Props {name: keyof typeof art; alt?: string; eager?: boolean}
+const {name, alt='', eager=true} = Astro.props;
+const [width,height]=art[name];
+---
+<img class={'art art-'+name} src={path('art/'+name+'.webp')} alt={alt} width={width} height={height}
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />

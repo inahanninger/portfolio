@@ -1,0 +1,12 @@
+---
+import out from '@tabler/icons/outline/arrow-up-right.svg?raw';
+import next from '@tabler/icons/outline/arrow-right.svg?raw';
+import menu from '@tabler/icons/outline/menu.svg?raw';
+import close from '@tabler/icons/outline/x.svg?raw';
+import play from '@tabler/icons/filled/player-play.svg?raw';
+import top from '@tabler/icons/outline/arrow-up.svg?raw';
+import documentIcon from '@tabler/icons/outline/file-text.svg?raw';
+const icons = {document:documentIcon, out, next, menu, close, play, top};
+interface Props { name: keyof typeof icons; }
+---
+<span aria-hidden="true" class={'glyph glyph-' + Astro.props.name} set:html={icons[Astro.props.name]} />

@@ -1,0 +1,13 @@
+---
+import {path} from '../site';
+import Icon from './Icon.astro';
+interface Props {href: string; label?: string; play?: boolean;}
+const {href, label, play} = Astro.props;
+const pdf = !href.startsWith('https:') && href.endsWith('.pdf');
+---
+<a class:list={['text-link', {listen:play}]} href={path(href)} target={pdf ? "_blank" : undefined} rel={pdf ? "noopener" : undefined}>
+  {pdf && <Icon name="document" />}
+  {play && <Icon name="play" />}
+  <slot>{label}</slot>
+  {!pdf && <Icon name={href.startsWith('https:') ? 'out' : 'next'} />}
+</a>

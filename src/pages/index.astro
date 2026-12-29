@@ -1,0 +1,33 @@
+---
+import Page from '../layouts/Page.astro';
+import Link from '../components/Link.astro';
+import Rows from '../components/Rows.astro';
+import Art from '../components/Art.astro';
+import { Content, frontmatter as home } from '../content/home.md';
+---
+<Page page="Home" title="Ina Hanninger · Co-founder & CTO of Anathem"
+  description="Ina Hanninger is co-founder and CTO of Anathem, which builds evidence-linked AI for NHS mental health teams and UK police forces.">
+  <section class="home-hero">
+    <div class="intro-text">
+      <div class="eyebrow">{home.categories.map((label:string)=><span>{label}</span>)}</div>
+      <h1>Ina Hanninger</h1>
+      <p class="lead">{home.intro}</p>
+      <p class="thought">{home.thought}</p>
+    </div>
+    <Art name="ginkgo"/>
+    <figure class="highlight">
+      <p class="headline">{home.result} <em>{home.emphasis}</em></p>
+      <figcaption>{home.caption}</figcaption>
+    </figure>
+    <div class="links">{home.links.map((link:any)=><Link {...link}/>)}</div>
+  </section>
+  <section class="selected">
+    <h2 class="eyebrow">Selected work</h2>
+    <Rows items={home.selected}/>
+  </section>
+  <section class="about">
+    <h2 class="eyebrow">About me</h2>
+    <Content/>
+    <div class="links">{home.more.map((link:any)=><Link {...link}/>)}</div>
+  </section>
+</Page>

@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { path } from '../site';
+interface Props { items: {label:string; href?:string; note?:string}[] }
+---
+<ul class="rows">
+  {Astro.props.items.map(({label, href, note}) => {
+    const Row = href ? 'a' : 'div';
+    return <li><Row href={href && path(href)}>
+      <span>{label}</span>
+      {note && <span class="where">{note}</span>}
+      {href && <Icon name={href.startsWith('https:') ? 'out' : 'next'} />}
+    </Row></li>
+  })}
+</ul>

@@ -1,0 +1,60 @@
+---
+import type {MarkdownInstance} from 'astro';
+import Page from '../layouts/Page.astro';
+import Art from '../components/Art.astro';
+import Link from '../components/Link.astro';
+import Icon from '../components/Icon.astro';
+import Rows from '../components/Rows.astro';
+import { navigation, type art } from '../site';
+
+export function getStaticPaths() {
+  return navigation.slice(1).filter(([page]) => page !== 'Interests').map(([page,route])=>({
+    params:{section: route.slice(0,-1)}, props:{page}
+  }));
+}
+type LinkInfo = {label:string; href:string; play?:boolean};
+interface Entry {
+  title:string; order:number; image?:keyof typeof art; alt?:string;
+  kicker?:string; meta?:string; description:string; subtitle?:string;
+  href?:string; links?:LinkInfo[]; after?:LinkInfo[]; rows?:{label:string; href?:string; note?:string}[];
+}
+const {page}=Astro.props;
+const {section}=Astro.params;
+const all=import.meta.glob<MarkdownInstance<Entry>>('../content/*/*.md',{eager:true});
+const docs=Object.entries(all).filter(([key])=>key.startsWith('../content/'+section+'/'));
+const {frontmatter:header,Content:Intro}=all['../content/'+section+'/intro.md'];
+const entries=docs.filter(([file])=>!file.endsWith('/intro.md'))
+  .sort(([,a],[,b])=>a.frontmatter.order-b.frontmatter.order);
+const leadArt=section==='research' || section==='art';
+---
+<Page page={page} description={header.description} image={header.image}>
+  <section class:list={['section-page',section]}>
+    <div class:list={['page-head',{compact:leadArt}]}>
+      {header.kicker && <p class="eyebrow">{header.kicker}</p>}
+      <h1>{header.title}</h1>
+      {!leadArt && header.image && <Art name={header.image} />}
+      <div class="prose"><Intro/></div>
+      {header.links && <div class="links">{header.links.map(link=><Link {...link}/>)}</div>}
+    </div>
+    {entries.map(([file,{frontmatter:entry,Content}],i)=>{
+      const id=file.split('/').pop()!.replace('.md','');
+      const featured=leadArt && i===0;
+      return (
+        <article id={id} class:list={{featured, essay:entry.href}}>
+          {featured && header.image && <Art name={header.image}/>}
+          {entry.kicker && <p class="eyebrow">{entry.kicker}</p>}
+          <h2>
+            {entry.href ? <a href={entry.href}>{entry.title}<Icon name="out"/></a> : entry.title}
+          </h2>
+          {entry.subtitle && <p class="paper-title">{entry.subtitle}</p>}
+          {entry.meta && <p class="meta">{entry.meta}</p>}
+          <div class="prose"><Content/></div>
+          {entry.image && <Art name={entry.image} alt={entry.alt} eager={false}/>}
+          {entry.rows && <Rows items={entry.rows}/>}
+          {entry.links && <div class="links">{entry.links.map(link=><Link {...link}/>)}</div>}
+        </article>
+      )
+    })}
+    {header.after && <div class="links after">{header.after.map(link=><Link {...link}/>)}</div>}
+  </section>
+</Page>

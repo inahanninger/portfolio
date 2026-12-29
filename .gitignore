@@ -1,0 +1,11 @@
+node_modules/
+.astro/
+dist/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+/Ina-Hanninger-Preview.html

@@ -1,0 +1,20 @@
+{
+  "name": "ina-hanninger-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "scripts": {
+    "dev": "astro dev --ignore-lock",
+    "build": "astro build",
+    "preview": "astro preview --ignore-lock",
+    "test": "node scripts/check.mjs",
+    "standalone": "npm run build && npm test && node scripts/standalone.mjs"
+  },
+  "dependencies": {
+    "@tabler/icons": "^3.34.0",
+    "astro": "7.5.4"
+  }
+}

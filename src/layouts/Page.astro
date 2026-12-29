@@ -1,0 +1,87 @@
+---
+import {navigation, social, path} from '../site';
+import Icon from '../components/Icon.astro';
+import Link from '../components/Link.astro';
+import '../styles/site.css';
+interface Props {
+  page: string; title?: string; description: string; image?: string;
+}
+const {page, description, title=page+' · Ina Hanninger', image='ginkgo'}=Astro.props;
+const canonical = new URL(path(navigation.find(([label])=>label===page)?.[1] ?? '404.html'),Astro.site);
+const absolute = (file:string) => new URL(path(file),Astro.site);
+const person = {
+  '@context':'https://schema.org', '@type':'Person', name:'Ina Hanninger',
+  url:absolute(''), jobTitle:'Co-founder and CTO',
+  worksFor:{'@type':'Organization',name:'Anathem',url:'https://anathem.ai/'},
+  alumniOf:{'@type':'CollegeOrUniversity', name:'University of Oxford'},
+  sameAs:Object.values(social)
+};
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fcfaf4" />
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    {page==='404' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={path('favicon.png')} type="image/png"/>
+    <link rel="apple-touch-icon" href={path('favicon.png')}/>
+    <link rel="sitemap" href={path('sitemap.xml')} />
+    {['400','700'].map(w => <link rel="preload" href={path('fonts/lora-'+w+'.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />)}
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content={canonical}/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:image" content={absolute('art/'+image+'.webp')}/>
+    <meta property="og:site_name" content="Ina Hanninger"/>
+    <meta name="twitter:card" content="summary"/>
+    {page==='Home' && <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />}
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="container">
+      <header>
+        <a class="monogram" href={path('')} aria-label="Ina Hanninger, home">IH<span>.</span></a>
+        <button id="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open navigation" hidden>
+          <Icon name="menu"/><Icon name="close"/>
+        </button>
+        <nav aria-label="Main" id="menu">
+          {navigation.map(([label,url]) => <a href={path(url)} aria-current={label===page ? 'page' : undefined}>{label}</a>)}
+          <Link href={social.LinkedIn}>LinkedIn</Link>
+        </nav>
+      </header>
+      <main id="main" tabindex="-1"><slot/></main>
+      <footer>
+        <a class="byline" href={path('')}>Ina Hanninger</a>
+        <nav aria-label="Elsewhere">{Object.entries(social).map(([label,href])=><a href={href}>{label}</a>)}</nav>
+        <a class="to-top" href="#top" aria-label="Back to top"><Icon name="top"/></a>
+      </footer>
+    </div>
+    <script>
+      const toggle=document.querySelector<HTMLButtonElement>('#toggle')!;
+      const menu=document.querySelector<HTMLElement>('#menu')!;
+      const small=matchMedia('(max-width: 700px)');
+      function setMenu(open:boolean) {
+        toggle.hidden=!small.matches;
+        menu.hidden=small.matches && !open;
+        toggle.setAttribute('aria-expanded',String(open));
+        toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+      }
+      setMenu(false);
+      small.addEventListener('change',()=>setMenu(false));
+      toggle.addEventListener('click',()=>setMenu(menu.hidden));
+      document.addEventListener('keydown',(event)=>{
+        if(event.key==='Escape' && small.matches && !menu.hidden){
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+      document.addEventListener('click',(event)=>{
+        if(small.matches && !(event.target as Element).closest('header')) setMenu(false);
+      });
+      window.addEventListener('pageshow',()=>setMenu(false));
+    </script>
+  </body>
+</html>
