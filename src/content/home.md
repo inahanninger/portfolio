@@ -3,11 +3,11 @@ categories:
 - London
 - Engineer
 - Founder
-intro: I’m the co-founder and CTO of Anathem. We build AI that turns long interviews and complex case histories into clinical reports and court documents, for NHS mental health teams and UK police forces.
-thought: Every sentence links back to its evidence, so the clinician or officer can check it before they sign.
-result: 27 minutes of paperwork,
-emphasis: down to 10.
-caption: Median per appointment in an NHS pilot, BJPsych Bulletin
+intro: I’m the co-founder and CTO of Anathem. We build regulatory-grade AI that turns long interviews and complex case histories into clinical reports and court documents, for NHS mental health teams and UK police forces.
+thought: Every sentence traces back through a chain of evidence to its source, and a separate check flags any claim the records don’t support before a clinician or officer signs.
+result: A waiting list of 600,
+emphasis: down to 80.
+caption: NHS children’s mental health service, within a year
 links:
 - label: How Anathem works
   href: work/
