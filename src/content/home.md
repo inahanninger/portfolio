@@ -5,9 +5,9 @@ categories:
 - Founder
 intro: I’m the co-founder and CTO of Anathem. We build AI for NHS mental health teams and UK police forces.
 thought: >-
-  Give a system a target and it will find a way to hit it, whether or not that helps anyone. I care about setting
-  better aims, for machines and for institutions, and about using AI to improve outcomes and efficiency in the places
-  that affect people’s lives the most.
+  What we choose to measure quietly shapes what people and machines end up doing. I care about trying to design better
+  systems and incentives, for both machines and institutions, and about using AI to improve outcomes and efficiency in
+  the places that affect people’s lives the most.
 highlight:
   quote: true
   text: Getting powerful systems, human or artificial,
