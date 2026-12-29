@@ -3,6 +3,7 @@ import Page from '../layouts/Page.astro';
 import Link from '../components/Link.astro';
 import Rows from '../components/Rows.astro';
 import Art from '../components/Art.astro';
+import Highlight from '../components/Highlight.astro';
 import { Content, frontmatter as home } from '../content/home.md';
 ---
 <Page page="Home" title="Ina Hanninger · Co-founder & CTO of Anathem"
@@ -15,10 +16,7 @@ import { Content, frontmatter as home } from '../content/home.md';
       <p class="thought">{home.thought}</p>
     </div>
     <Art name="ginkgo"/>
-    <figure class="highlight">
-      <p class="headline">{home.result} <em>{home.emphasis}</em></p>
-      <figcaption>{home.caption}</figcaption>
-    </figure>
+    <Highlight {...home.highlight}/>
     <div class="links">{home.links.map((link:any)=><Link {...link}/>)}</div>
   </section>
   <section class="selected">

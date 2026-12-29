@@ -3,16 +3,22 @@ categories:
 - London
 - Engineer
 - Founder
-intro: I’m the co-founder and CTO of Anathem. We build regulatory-grade AI that turns long interviews and complex case histories into clinical reports and court documents, for NHS mental health teams and UK police forces.
-thought: Every sentence traces back through a chain of evidence to its source, and a separate check flags any claim the records don’t support before a clinician or officer signs.
-result: A waiting list of 600,
-emphasis: down to 80.
-caption: NHS children’s mental health service, within a year
+intro: I’m the co-founder and CTO of Anathem. We build AI for NHS mental health teams and UK police forces.
+thought: >-
+  Give a system a target and it will find a way to hit it, whether or not that helps anyone. I care about setting
+  better aims, for machines and for institutions, and about using AI to improve outcomes and efficiency in the places
+  that affect people’s lives the most.
+highlight:
+  quote: true
+  text: Getting powerful systems, human or artificial,
+  emphasis: to reliably serve the purposes we truly care about.
+  caption: From my essay on AI alignment and incentives
+  href: writing/#incentives
 links:
-- label: How Anathem works
+- label: Inside Anathem
   href: work/
-- label: Watch me introduce Anathem
-  href: https://youtu.be/th14GbkoCh8
+- label: My research
+  href: research/
 selected:
 - label: Evaluating Anathem in NHS psychiatry
   href: https://doi.org/10.1192/bjb.2025.10186

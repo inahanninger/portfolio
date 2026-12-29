@@ -2,6 +2,10 @@
 order: 2
 title: From assessment to report
 kicker: NHS mental health
+highlight:
+  text: A waiting list of 600,
+  emphasis: down to 80.
+  caption: NHS children’s mental health service, within a year
 links:
 - label: Read the study
   href: https://doi.org/10.1192/bjb.2025.10186

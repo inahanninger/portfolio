@@ -5,6 +5,7 @@ import Art from '../components/Art.astro';
 import Link from '../components/Link.astro';
 import Icon from '../components/Icon.astro';
 import Rows from '../components/Rows.astro';
+import Highlight from '../components/Highlight.astro';
 import { navigation, type art } from '../site';
 
 export function getStaticPaths() {
@@ -16,6 +17,7 @@ type LinkInfo = {label:string; href:string; play?:boolean};
 interface Entry {
   title:string; order:number; image?:keyof typeof art; alt?:string;
   kicker?:string; meta?:string; description:string; subtitle?:string;
+  highlight?:{text:string; emphasis:string; caption:string; href?:string; quote?:boolean};
   href?:string; links?:LinkInfo[]; after?:LinkInfo[]; rows?:{label:string; href?:string; note?:string}[];
 }
 const {page}=Astro.props;
@@ -49,6 +51,7 @@ const leadArt=section==='research' || section==='art';
           {entry.subtitle && <p class="paper-title">{entry.subtitle}</p>}
           {entry.meta && <p class="meta">{entry.meta}</p>}
           <div class="prose"><Content/></div>
+          {entry.highlight && <Highlight {...entry.highlight}/>}
           {entry.image && <Art name={entry.image} alt={entry.alt} eager={false}/>}
           {entry.rows && <Rows items={entry.rows}/>}
           {entry.links && <div class="links">{entry.links.map(link=><Link {...link}/>)}</div>}

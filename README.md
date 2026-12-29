@@ -29,7 +29,7 @@ The checks examine the generated files, including internal links, anchors, local
 
 | To change | Open |
 | --- | --- |
-| Homepage introduction, headline result, projects and bio | `src/content/home.md` |
+| Homepage introduction, headline quote, projects and bio | `src/content/home.md` |
 | Company story, evidence and talks | `src/content/work/` |
 | Paper, cooperative AI work, Oxford thesis and B1 report | `src/content/research/` |
 | Articles and original URLs | `src/content/writing/` |

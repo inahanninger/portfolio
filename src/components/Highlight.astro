@@ -1,0 +1,10 @@
+---
+import {path} from '../site';
+interface Props {text:string; emphasis:string; caption:string; href?:string; quote?:boolean}
+const {text, emphasis, caption, href, quote} = Astro.props;
+const Text = quote ? 'blockquote' : 'p';
+---
+<figure class="highlight">
+  <Text class="headline">{quote && '“'}{text + ' '}<em>{emphasis}</em>{quote && '”'}</Text>
+  <figcaption>{href ? <a href={path(href)}>{caption}</a> : caption}</figcaption>
+</figure>
