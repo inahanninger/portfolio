@@ -3,7 +3,7 @@ categories:
 - London
 - Engineer
 - Founder
-intro: I build AI to help those who help others, and on weekends make electronic music out of everyday sounds.
+intro: I build AI to help those who help others, and on weekends make things for fun, like 3D prints and experimental electronic music from everyday sounds.
 thought: Co-founder and CTO of Anathem. Believer in technology designed with empathy.
 highlight:
   quote: true
@@ -34,8 +34,10 @@ more:
   href: https://soundcloud.com/edge-hog-198
 ---
 
-I grew up in Malaysia and studied Engineering Science at Oxford, where I spent my master’s project teaching models to spot signs of disease in the heart. Then I worked on data platforms and Apple Card’s savings account at Goldman Sachs, and left to co-found Anathem. Hearts, savings accounts, psychiatric reports: I promise there’s a thread.
+I’m a German and British dual national, mixed race and grew up in Malaysia and Singapore, so I’ve always lived between cultures. I think this is why I enjoy working on or thinking about problems where people see the same thing differently. I completed an MEng in Engineering at Oxford, specialising in machine learning and biomedical engineering.
 
-It’s that what we choose to measure quietly shapes what people and machines end up doing. I care about designing better systems and incentives for both, and about using AI to improve outcomes and efficiency in the places that affect people’s lives the most.
+As part of my master’s thesis at Oxford, I used Bayesian networks and other interpretable machine learning to help diagnose and discover interesting things about the heart’s metabolism. I then sold my soul to Goldman Sachs, engineering enterprise data models and backend software that facilitated global money movement for consumer banking, before escaping the golden handcuffs and co-founding Anathem with the aim of building better tech and AI for the public sector.
 
-I live in London. If you see someone recording a strange noise, it may well be me.
+What we choose to measure and reward quietly shapes what people, institutions and machines end up doing. I care about designing better systems and incentives for both, especially in the places that affect people’s lives the most.
+
+I live in London, have a beloved pet hedgehog named qwerty, used to fly engine-less glider planes for fun, but now in my free time enjoy tinkering, designing random objects to 3D print, or making experimental electronic music out of samples of interesting everyday sounds.
