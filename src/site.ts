@@ -16,5 +16,5 @@ export function path(url: string) {
 }
 export const art = {
   ginkgo: [1221, 1288], heart: [980, 1099], layers: [1295, 1214],
-  work: [1536, 1024], quill: [1254, 1254], coasters: [2134, 737]
+  work: [1536, 1024], quill: [1254, 1254], coasters: [2134, 737], portrait: [800, 800]
 };

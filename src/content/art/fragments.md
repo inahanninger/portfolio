@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 3
 title: Fragments of Infinity
 kicker: 3D printing
 image: coasters

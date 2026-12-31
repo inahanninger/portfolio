@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import Link from '../components/Link.astro';
+import Icon from '../components/Icon.astro';
 import Rows from '../components/Rows.astro';
 import Art from '../components/Art.astro';
 import Highlight from '../components/Highlight.astro';
@@ -23,8 +24,30 @@ import { Content, frontmatter as home } from '../content/home.md';
     <Rows items={home.selected}/>
   </section>
   <section class="about">
-    <h2 class="eyebrow">About me</h2>
-    <Content/>
+    <h2 class="eyebrow" id="about-heading">About me</h2>
+    <Art name="portrait" alt="Illustrated portrait of Ina Hanninger" eager={false}/>
+    <div id="about-text"><Content/></div>
+    <button id="about-toggle" type="button" aria-expanded="true" aria-controls="about-text" aria-describedby="about-heading" hidden>
+      <span class="label">Collapse</span><Icon name="down"/>
+    </button>
     <div class="links">{home.more.map((link:any)=><Link {...link}/>)}</div>
   </section>
 </Page>
+<script>
+  // Without JavaScript the full text shows and the button stays hidden.
+  const text = document.querySelector<HTMLElement>('#about-text')!;
+  const button = document.querySelector<HTMLButtonElement>('#about-toggle')!;
+  function setOpen(open:boolean) {
+    text.classList.toggle('folded', !open);
+    button.setAttribute('aria-expanded', String(open));
+    button.querySelector('.label')!.textContent = open ? 'Collapse' : 'Expand';
+  }
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    setOpen(open);
+    const section = button.closest('section')!;
+    if (!open && section.getBoundingClientRect().top < 0) section.scrollIntoView();
+  });
+  setOpen(false);
+  button.hidden = false;
+</script>

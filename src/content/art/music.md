@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 4
 title: More music
 rows:
 - label: Theremine
@@ -12,5 +12,3 @@ links:
 - label: All tracks
   href: https://soundcloud.com/edge-hog-198
 ---
-
-A rather worrying noise from a rental car became a track called *Slipstream*.
