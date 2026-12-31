@@ -13,11 +13,10 @@ import { Content, frontmatter as home } from '../content/home.md';
       <div class="eyebrow">{home.categories.map((label:string)=><span>{label}</span>)}</div>
       <h1>Ina Hanninger</h1>
       <p class="lead">{home.intro}</p>
-      <p class="thought">{home.thought}</p>
+      {home.thought && <p class="thought">{home.thought}</p>}
     </div>
     <Art name="ginkgo"/>
     <Highlight {...home.highlight}/>
-    <div class="links">{home.links.map((link:any)=><Link {...link}/>)}</div>
   </section>
   <section class="selected">
     <h2 class="eyebrow">Selected work</h2>

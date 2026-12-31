@@ -4,9 +4,10 @@ description: A few things I think about, seven books on my shelf, and things Iâ€
 topics:
   - [how humans and AI learn to cooperate, AI that can show its evidence]
   - [causality and counterfactuals, how targets change behaviour, moral luck and responsibility]
-  - [AI safety and formal verification, maths you can hold in your hand]
-  - [the way the heart uses energy, the mechanics of a handstand, Saturday morning parkruns]
-  - [making music out of everyday noises, hedgehogs]
+  - [AI safety and formal verification, neuroscience and biomedicine]
+  - [the quiet genius of biology, the mechanics of a handstand, tower defence video games]
+  - [electronic music, making music out of everyday noises with my Arturia MiniLab 3]
+  - [piano, 3D printing custom things for the house, hedgehogs]
 books:
   - title: Mission Economy
     author: Mariana Mazzucato

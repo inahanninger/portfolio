@@ -114,6 +114,7 @@ img.art {display:block;max-width:100%;height:auto;mix-blend-mode:multiply;object
 .highlight {width:86%;border-left:4px solid var(--clay);padding-left:1.35rem;margin:2rem 0 1.55rem;font-style:italic}
 .headline {margin:0;font-size:clamp(1.5rem,2.65vw,1.96rem);line-height:1.32;letter-spacing:-.032em}
 .headline em {color:var(--clay)}
+@media (min-width:701px) {.home-hero .highlight {width:62%}}
 article .highlight {margin:1.8rem 0 1.6rem}
 figcaption a {color:inherit;text-decoration:underline;text-decoration-color:var(--lilac);text-decoration-thickness:2px}
 figcaption,.meta {color:var(--muted);font-size:1.08rem; margin-top:.22rem}
